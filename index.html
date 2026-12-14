@@ -1,0 +1,2492 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="tool">
+<meta name="design-style" content="showroom">
+<title>風会議発・伴走支援プラットフォーム｜YEG石川県連 × 石川県・関係支援機関</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Showroom :root tokens */
+  --background: #fbfbfd;
+  --surface-container-low: #f5f5f7;
+  --surface-container: #e8e8ed;
+  --surface-container-high: #dcdce1;
+
+  --on-surface: #1d1d1f;
+  --on-surface-variant: #6e6e73;
+
+  --outline: #d2d2d7;
+  --outline-variant: #e5e5ea;
+
+  --primary: #006bd6;
+  --on-primary: #ffffff;
+  --primary-container: #e8f1fd;
+  --on-primary-container: #0058b0;
+  --secondary: #bf4800;
+  --tertiary: #1d1d1f;
+  --error: #d70015;
+  --on-error: #ffffff;
+
+  --data-1: #006bd6;
+  --data-2: #bf4800;
+  --data-3: #1e7632;
+  --data-4: #8944ab;
+  --data-context: #aeaeb2;
+
+  /* Fonts (Japanese non-Latin script first + Inter Tight / Inter) */
+  --font-headline: 'Noto Sans JP', 'Inter Tight', sans-serif;
+  --font-body: 'Noto Sans JP', 'Inter', sans-serif;
+  --font-label: 'Noto Sans JP', 'Inter', sans-serif;
+
+  /* Shape */
+  --rounded: 9999px;
+  --rounded-md: 0.75rem;
+  --rounded-lg: 1.25rem;
+  --rounded-full: 9999px;
+
+  /* Style effects */
+  --headline-tracking: -0.025em;
+  --figure-tracking: -0.03em;
+  --tile-shadow-hover: 0 8px 28px rgb(0 0 0 / 0.08);
+
+  /* 3. Shared tokens */
+  --positive: #1e7632;
+  --positive-container: #eaf6ed;
+  --warning: #9a4300;
+  --warning-container: #fff4e5;
+  --error-container: #fdebec;
+  --focus: #006bd6;
+  --line-accent: #1e7632;
+  --line-surface: #f0f5f1;
+
+  /* Type scale (Focused Tool) */
+  --display-size: clamp(1.65rem, 1.35rem + 1.2vw, 2.25rem);
+  --headline-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+  --subhead-size: clamp(1.02rem, 0.98rem + 0.25vw, 1.15rem);
+  --body-size: clamp(0.9375rem, 0.91rem + 0.12vw, 1rem);
+  --label-size: 0.75rem;
+
+  /* Spacing scale (4pt base) */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.page-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-lg);
+  padding: var(--space-lg) var(--space-md) var(--space-2xl);
+  max-width: 960px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Showroom Centered Headline Stack */
+.headline-stack {
+  text-align: center;
+  padding: var(--space-lg) var(--space-sm) var(--space-md);
+}
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--secondary);
+  margin-bottom: var(--space-sm);
+  letter-spacing: 0;
+}
+.headline-stack h1 {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-size: var(--display-size);
+  font-weight: 700;
+  letter-spacing: var(--headline-tracking);
+  line-height: 1.15;
+  color: var(--on-surface);
+}
+.headline-stack .lede {
+  color: var(--on-surface-variant);
+  font-size: var(--body-size);
+  max-width: 60ch;
+  margin: var(--space-sm) auto 0;
+  line-height: 1.6;
+}
+.context-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+.context-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  border-radius: var(--rounded);
+  padding: var(--space-xs) var(--space-md);
+  font-size: var(--label-size);
+  font-weight: 500;
+}
+.context-pill strong {
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* Main Chat Workspace */
+.chat-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-md);
+}
+
+.chat-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: 0 var(--space-xs);
+}
+.chat-status-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  font-weight: 500;
+}
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border-radius: var(--rounded);
+  padding: var(--space-xs) var(--space-sm);
+  font-size: var(--label-size);
+  font-weight: 600;
+}
+
+.chat-thread {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  min-height: 220px;
+}
+
+/* Message Rows */
+.msg-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  animation: fadeSlideUp var(--dur-long) var(--ease-out) both;
+}
+.msg-row.user {
+  align-items: flex-end;
+}
+.msg-row.assistant {
+  align-items: flex-start;
+}
+
+.msg-sender {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--on-surface-variant);
+  padding: 0 var(--space-xs);
+}
+.msg-sender .sender-tag {
+  background: var(--surface-container);
+  color: var(--on-surface);
+  border-radius: var(--rounded);
+  padding: 2px var(--space-sm);
+  font-weight: 500;
+}
+.msg-row.user .msg-sender .sender-tag {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+
+/* User Bubble: Vivid, Unmistakable */
+.user-bubble {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-radius: var(--rounded-lg) var(--rounded-lg) var(--space-xs) var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+  max-width: min(78%, 620px);
+  font-size: var(--body-size);
+  line-height: 1.6;
+  word-break: break-word;
+}
+.user-bubble-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-xs);
+}
+.user-meta-chip {
+  display: inline-block;
+  font-size: var(--label-size);
+  font-weight: 500;
+  background: var(--on-primary-container);
+  color: var(--on-primary);
+  border-radius: var(--rounded);
+  padding: 2px var(--space-sm);
+}
+
+/* Assistant Tile: Showroom borderless tonal container */
+.assistant-tile {
+  container-type: inline-size;
+  background: var(--surface-container-low);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+@container (max-width: 540px) {
+  .issue-compare, .agency-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.welcome-intro p {
+  margin: 0;
+  max-width: 65ch;
+}
+.welcome-intro p + p {
+  margin-top: var(--space-sm);
+}
+.notice-strip {
+  background: var(--background);
+  border-radius: var(--rounded-md);
+  padding: var(--space-sm) var(--space-md);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+}
+
+/* Step progress bar inside response */
+.step-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--outline-variant);
+}
+.step-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--positive);
+  background: var(--positive-container);
+  border-radius: var(--rounded);
+  padding: var(--space-xs) var(--space-sm);
+}
+.step-arrow {
+  color: var(--on-surface-variant);
+  font-size: var(--label-size);
+}
+
+/* Inner sections inside assistant response */
+.resp-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.resp-heading {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-size: var(--subhead-size);
+  font-weight: 700;
+  color: var(--on-surface);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  letter-spacing: -0.015em;
+}
+.resp-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: var(--rounded-full);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: var(--label-size);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.issue-compare {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.sub-tile {
+  background: var(--background);
+  border-radius: var(--rounded-md);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.sub-tile-label {
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--on-surface-variant);
+}
+.sub-tile-label.signal {
+  color: var(--secondary);
+}
+.sub-tile-label.primary {
+  color: var(--primary);
+}
+.sub-tile p {
+  margin: 0;
+  font-size: var(--body-size);
+  line-height: 1.55;
+}
+
+.knowledge-box {
+  background: var(--background);
+  border-radius: var(--rounded-md);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.knowledge-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+.tag-chip {
+  display: inline-flex;
+  align-items: center;
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border-radius: var(--rounded);
+  padding: 2px var(--space-sm);
+  font-size: var(--label-size);
+  font-weight: 500;
+}
+.tag-chip.neutral {
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+}
+.knowledge-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.knowledge-list li {
+  line-height: 1.55;
+}
+.source-note {
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  margin: 0;
+}
+
+/* Support Agency Grid */
+.agency-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: var(--space-sm);
+}
+.agency-tile {
+  background: var(--background);
+  border-radius: var(--rounded-md);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.agency-name {
+  font-weight: 700;
+  font-size: var(--body-size);
+  color: var(--on-surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+}
+.agency-role {
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--primary);
+}
+.agency-desc {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+  line-height: 1.5;
+}
+
+/* First Step Highlight */
+.first-step-tile {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border-radius: var(--rounded-md);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.first-step-label {
+  font-size: var(--label-size);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.first-step-text {
+  margin: 0;
+  font-weight: 600;
+  font-size: var(--body-size);
+  color: var(--on-surface);
+  line-height: 1.55;
+}
+
+/* Follow-up question chips */
+.followup-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.followup-label {
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--on-surface-variant);
+}
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border: 0;
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  line-height: 1.35;
+  transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-short) var(--ease-out);
+}
+.chip-btn:hover {
+  background: var(--surface-container-high);
+  color: var(--on-surface);
+}
+.chip-btn:active {
+  transform: scale(0.98);
+}
+
+/* Handoff / Connect Request Panel inside response */
+.handoff-box {
+  background: var(--background);
+  border-radius: var(--rounded-md);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.handoff-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-md);
+}
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.field-label {
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--on-surface);
+}
+.field-hint {
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+
+.checkbox-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.check-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.check-pill:hover {
+  background: var(--surface-container);
+}
+.check-pill input {
+  accent-color: var(--primary);
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  cursor: pointer;
+}
+
+.control-input, .control-select, .control-textarea {
+  width: 100%;
+  background: var(--background);
+  border: 1px solid var(--outline);
+  border-radius: var(--rounded-md);
+  padding: var(--space-sm) var(--space-md);
+  color: var(--on-surface);
+  font-size: var(--body-size);
+  line-height: 1.5;
+  transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+.control-select {
+  min-height: 44px;
+  padding-right: var(--space-xl);
+  cursor: pointer;
+}
+.control-input {
+  min-height: 44px;
+}
+.control-textarea {
+  resize: vertical;
+  min-height: 84px;
+}
+.control-input:focus, .control-select:focus, .control-textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-container);
+  outline: none;
+}
+
+/* Pill Buttons */
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: 44px;
+  background: var(--primary);
+  color: var(--on-primary);
+  border-radius: var(--rounded);
+  font-family: var(--font-label);
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: var(--space-sm) var(--space-lg);
+  border: 0;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.btn-primary:hover {
+  background: var(--on-primary-container);
+}
+.btn-primary:active {
+  transform: scale(0.98);
+}
+.btn-primary:disabled {
+  background: var(--surface-container);
+  color: var(--on-surface-variant);
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  background: var(--surface-container);
+  color: var(--on-surface);
+  border-radius: var(--rounded);
+  font-family: var(--font-label);
+  font-size: 0.84rem;
+  font-weight: 500;
+  padding: var(--space-sm) var(--space-md);
+  border: 0;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.btn-secondary:hover {
+  background: var(--surface-container-high);
+}
+
+.inline-feedback {
+  border-radius: var(--rounded-md);
+  padding: var(--space-sm) var(--space-md);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.inline-feedback.error {
+  background: var(--error-container);
+  color: var(--error);
+}
+.inline-feedback.success {
+  background: var(--positive-container);
+  color: var(--positive);
+}
+
+/* Composer Dock (Clear, Prominent Input Bar) */
+.composer-tile {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.composer-samples {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.composer-controls-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: var(--space-sm);
+  align-items: end;
+}
+.composer-input-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-sm);
+  align-items: end;
+}
+
+/* Loading indicator bubble */
+.typing-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+  font-weight: 500;
+}
+
+/* Accordions Section (Collapsed by Default) */
+.reference-section {
+  margin-top: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.section-header-block {
+  text-align: center;
+  padding-top: var(--space-md);
+}
+.section-header-block h2 {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-size: var(--headline-size);
+  font-weight: 700;
+  letter-spacing: var(--headline-tracking);
+  color: var(--on-surface);
+}
+.section-header-block p {
+  margin: var(--space-xs) auto 0;
+  max-width: 56ch;
+  color: var(--on-surface-variant);
+  font-size: 0.9rem;
+}
+
+.accordion-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+details.spec-accordion {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded-lg);
+  overflow: hidden;
+  transition: box-shadow var(--dur-short) var(--ease-out);
+}
+details.spec-accordion[open] {
+  box-shadow: var(--tile-shadow-hover);
+}
+details.spec-accordion > summary {
+  list-style: none;
+  cursor: pointer;
+  min-height: 56px;
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--subhead-size);
+  color: var(--on-surface);
+}
+details.spec-accordion > summary::-webkit-details-marker {
+  display: none;
+}
+.summary-left {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.summary-kicker {
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--secondary);
+}
+.summary-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--rounded-full);
+  background: var(--background);
+  color: var(--primary);
+  flex-shrink: 0;
+  transition: transform var(--dur-short) var(--ease-in-out);
+}
+details.spec-accordion[open] .summary-chevron {
+  transform: rotate(180deg);
+}
+.accordion-body {
+  padding: 0 var(--space-lg) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* 4-Layer Architecture Diagram inside Accordion 1 */
+.arch-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.arch-layer {
+  background: var(--background);
+  border-radius: var(--rounded-md);
+  padding: var(--space-md);
+  display: grid;
+  grid-template-columns: minmax(140px, 210px) minmax(0, 1fr);
+  gap: var(--space-md);
+  align-items: start;
+}
+.arch-layer-title {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.arch-layer-num {
+  display: inline-block;
+  width: fit-content;
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border-radius: var(--rounded);
+  padding: 2px var(--space-sm);
+  font-size: var(--label-size);
+  font-weight: 700;
+}
+.arch-layer-name {
+  font-weight: 700;
+  color: var(--on-surface);
+}
+.arch-layer-desc {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+  line-height: 1.55;
+}
+.arch-connector {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  font-size: var(--label-size);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* LINE Digest Preview inside Accordion 2 */
+.line-frame {
+  background: var(--line-surface);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.line-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--outline-variant);
+}
+.line-account {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-weight: 700;
+  color: var(--line-accent);
+}
+.line-bubble {
+  background: var(--background);
+  border-radius: var(--rounded-md);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  max-width: 68ch;
+}
+.line-bubble h4 {
+  margin: 0;
+  font-size: var(--body-size);
+  color: var(--on-surface);
+}
+.line-item {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded-md);
+  padding: var(--space-sm) var(--space-md);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+.line-item strong {
+  color: var(--on-surface);
+}
+
+/* Tables inside Accordion 3 */
+.spec-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  background: var(--background);
+  border-radius: var(--rounded-md);
+  overflow: hidden;
+}
+.spec-table th, .spec-table td {
+  text-align: left;
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: 1px solid var(--outline-variant);
+  vertical-align: top;
+}
+.spec-table th {
+  font-weight: 600;
+  color: var(--on-surface-variant);
+  font-size: var(--label-size);
+  background: var(--background);
+}
+.spec-table tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Roadmap Grid inside Accordion 4 */
+.roadmap-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-sm);
+}
+.phase-tile {
+  background: var(--background);
+  border-radius: var(--rounded-md);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.phase-tag {
+  display: inline-block;
+  width: fit-content;
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border-radius: var(--rounded);
+  padding: 2px var(--space-sm);
+  font-size: var(--label-size);
+  font-weight: 700;
+}
+.phase-tile h4 {
+  margin: var(--space-xs) 0 0;
+  font-size: var(--body-size);
+  font-weight: 700;
+}
+.phase-tile ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.85rem;
+  color: var(--on-surface-variant);
+  line-height: 1.5;
+}
+
+.footer-credit {
+  text-align: center;
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  padding-top: var(--space-md);
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .page-grid {
+    padding: var(--space-md) var(--space-sm) var(--space-xl);
+    gap: var(--space-md);
+  }
+  .composer-controls-row {
+    grid-template-columns: 1fr;
+  }
+  .composer-input-row {
+    grid-template-columns: 1fr;
+  }
+  .user-bubble {
+    max-width: 92%;
+  }
+  .assistant-tile, .composer-tile {
+    padding: var(--space-md);
+  }
+  .arch-layer {
+    grid-template-columns: 1fr;
+    gap: var(--space-xs);
+  }
+  details.spec-accordion > summary {
+    padding: var(--space-md);
+  }
+  .accordion-body {
+    padding: 0 var(--space-md) var(--space-md);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="page-grid">
+
+  <!-- Header -->
+  <header class="headline-stack">
+    <span class="eyebrow">石川県商工会議所青年部連合会（YEG石川県連） × 石川県 商工労働部・関係支援機関</span>
+    <h1>風会議発・伴走支援プラットフォーム</h1>
+    <p class="lede">
+      経営者の「今のモヤモヤ・初期SOS」を対話形式で受け止め、272件の現場の声と風会議の知見をもとに、真の課題の整理・最適な支援機関への接続・明日から試せる最初の一歩を提示する体験フロント（Webプロトタイプ）です。
+    </p>
+    <div class="context-pills">
+      <span class="context-pill"><strong>272件</strong> 7月研修の現場の声</span>
+      <span class="context-pill"><strong>6地域・55名</strong> 11/20風会議の実践知見</span>
+      <span class="context-pill"><strong>5機関・連携網</strong> よろず／ILAC／ISICO／商工労働部／YEG石川県連</span>
+    </div>
+  </header>
+
+  <!-- Main Chat Workspace -->
+  <main class="chat-shell" aria-label="伴走支援対話チャット">
+    <div class="chat-toolbar">
+      <div class="chat-status-summary">
+        <span class="status-badge">体験プロトタイプ稼働中</span>
+        <span id="session-counter-text">相談履歴: 0件 ｜ つなぎリクエスト: 0件</span>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn-secondary" id="reset-chat-btn" onclick="handleResetClick(this)">
+          <i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i>
+          <span>対話をリセット</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Conversation Thread -->
+    <section class="chat-thread" id="chat-thread" role="log" aria-live="polite" aria-label="対話スレッド">
+      <!-- Populated dynamically by JS -->
+    </section>
+
+    <!-- Prominent Input Bar -->
+    <section class="composer-tile" aria-label="初期SOS入力フォーム">
+      <div class="composer-samples">
+        <span class="field-label">試しやすいサンプル入力（クリックするとそのまま送信・対話を実演できます）</span>
+        <div class="chip-row" id="sample-chips">
+          <button type="button" class="chip-btn" onclick="sendSample(0)">珠洲・商圏｜SNSで売れそうなのに送料で利益が残らない</button>
+          <button type="button" class="chip-btn" onclick="sendSample(1)">輪島・人材×商圏｜工房再建も5年後の仕事と若手が見えない</button>
+          <button type="button" class="chip-btn" onclick="sendSample(2)">七尾・商圏｜和倉の客足戻らずイベント補助金頼み</button>
+          <button type="button" class="chip-btn" onclick="sendSample(3)">白山・人材｜賃上げ補助金は重く断念・若手定着せず</button>
+          <button type="button" class="chip-btn" onclick="sendSample(4)">小松・人材｜駅前に客は来たが夜バイトが終電で回らない</button>
+          <button type="button" class="chip-btn" onclick="sendSample(5)">加賀・商圏｜新幹線素通り・格安団体客依存で疲弊</button>
+        </div>
+      </div>
+
+      <div class="composer-controls-row">
+        <div class="field-group">
+          <label class="field-label" for="select-region">地域区分（任意・自動判定可）</label>
+          <select id="select-region" class="control-select">
+            <option value="auto">自動判定（入力内容から推定）</option>
+            <option value="珠洲">珠洲（奥能登）</option>
+            <option value="輪島">輪島（奥能登）</option>
+            <option value="七尾">七尾（中能登）</option>
+            <option value="白山">白山</option>
+            <option value="小松">小松（南加賀）</option>
+            <option value="加賀">加賀（南加賀）</option>
+            <option value="広域">県内広域・その他</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="select-theme">課題テーマ（任意・自動判定可）</label>
+          <select id="select-theme" class="control-select">
+            <option value="auto">自動判定（入力内容から推定）</option>
+            <option value="商圏">商圏（販路・物流・観光・地域循環）</option>
+            <option value="人材">人材（採用・定着・技術承継・労務）</option>
+            <option value="DX・業務改善">DX・業務改善</option>
+            <option value="資金・価格">資金・原価・価格転嫁</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <span class="field-label">送信ショートカット</span>
+          <span class="field-hint">Enterで送信（Shift+Enterで改行）</span>
+        </div>
+      </div>
+
+      <div class="composer-input-row">
+        <div class="field-group">
+          <label class="field-label" for="sos-input">今のモヤモヤ・困りごと（初期SOS）または追質問を入力</label>
+          <textarea
+            id="sos-input"
+            class="control-textarea"
+            rows="3"
+            placeholder="例：新商品を開発したのに送料とEC手数料で赤字になる／ベテラン職人の技を教える余裕がなく若手が定着しない…など、自由に入力してください。"
+          ></textarea>
+        </div>
+        <button type="button" class="btn-primary" id="send-btn" onclick="submitUserMessage()">
+          <i data-lucide="send" width="16" height="16" aria-hidden="true"></i>
+          <span>送信して整理する</span>
+        </button>
+      </div>
+      <div id="composer-error" class="inline-feedback error" style="display:none;" role="alert"></div>
+    </section>
+  </main>
+
+  <!-- Supplementary Spec & Governance Accordions (Collapsed by Default) -->
+  <section class="reference-section" aria-label="システム設計および運用リファレンス">
+    <div class="section-header-block">
+      <h2>システム設計・運用リファレンス（協議用資料）</h2>
+      <p>対話画面をシンプルに保つため初期状態では閉じています。協議の論点に応じて開いてご確認ください。</p>
+    </div>
+
+    <div class="accordion-stack">
+
+      <!-- Accordion 1: 4-Layer Architecture -->
+      <details class="spec-accordion" id="acc-arch">
+        <summary>
+          <span class="summary-left">
+            <span class="summary-kicker">設計仕様 01｜ハイブリッド構成</span>
+            <span>システム全体構成（4層アーキテクチャ ＆ 循環フロー）</span>
+          </span>
+          <span class="summary-chevron" aria-hidden="true">
+            <i data-lucide="chevron-down" width="18" height="18"></i>
+          </span>
+        </summary>
+        <div class="accordion-body">
+          <p style="margin:0;">
+            「過去のナレッジ＋新規問い合わせの照合・案内生成」を担うナレッジ基盤と、「先進的な体験フロント」「公式LINEによる定期ダイジェスト配信」「支援機関・YEG石川県連の伴走」を役割分担する4層ハイブリッド構成です。
+          </p>
+          <div class="arch-stack">
+            <div class="arch-layer">
+              <div class="arch-layer-title">
+                <span class="arch-layer-num">第1層（表側）</span>
+                <span class="arch-layer-name">体験フロント（Web UI・対話画面）</span>
+              </div>
+              <ul class="arch-layer-desc">
+                <li>迷わず使える対話フロー：初期SOS入力 → 真の課題の論点整理 → 支援の糸口と「最初の一歩」提示</li>
+                <li>相談・つなぎリクエスト機能（匿名化・公開範囲選択、支援機関／YEG石川県連連携フラグ）</li>
+              </ul>
+            </div>
+            <div class="arch-connector" aria-hidden="true">
+              <i data-lucide="arrow-down" width="14" height="14"></i>
+              <span>API / Webhook / フォーム連携</span>
+            </div>
+            <div class="arch-layer">
+              <div class="arch-layer-title">
+                <span class="arch-layer-num">第2層（裏側）</span>
+                <span class="arch-layer-name">ナレッジ頭脳（Notebook ＋ 構造化ストア）</span>
+              </div>
+              <ul class="arch-layer-desc">
+                <li>初期ナレッジ：7月研修272件の声、11/20風会議ミッション・討議メモ、支援機関整理</li>
+                <li>蓄積ナレッジ：匿名化・構造化された新規相談ログ、解決事例、更新施策</li>
+                <li>出力機能：類似事例の照合、論点整理案、支援機関の方向性、一歩の案</li>
+              </ul>
+            </div>
+            <div class="arch-connector" aria-hidden="true">
+              <i data-lucide="arrow-down" width="14" height="14"></i>
+              <span>日次 / 定期ダイジェスト生成・整形</span>
+            </div>
+            <div class="arch-layer">
+              <div class="arch-layer-title">
+                <span class="arch-layer-num">第3層（表側）</span>
+                <span class="arch-layer-name">配信・通知ハブ（公式LINE）</span>
+              </div>
+              <ul class="arch-layer-desc">
+                <li>「その日の相談概要」「見えた論点」「活用すべき支援の視点」「最初の一歩」を定期配信</li>
+                <li>プラットフォームが継続稼働している実感を創出し、Webフロントや相談導線へ誘導</li>
+              </ul>
+            </div>
+            <div class="arch-connector" aria-hidden="true">
+              <i data-lucide="arrow-down" width="14" height="14"></i>
+              <span>実際の相談接続・伴走・経過フィードバック</span>
+            </div>
+            <div class="arch-layer">
+              <div class="arch-layer-title">
+                <span class="arch-layer-num">第4層（運用）</span>
+                <span class="arch-layer-name">人間・支援機関・YEG石川県連ネットワーク</span>
+              </div>
+              <ul class="arch-layer-desc">
+                <li>よろず支援拠点 ／ ILAC ／ ISICO ／ 石川県 商工労働部 ／ YEG石川県連（各単会・仲間）</li>
+                <li>相談の正式受付・専門伴走を実施し、経過や新たな知見を第2層ナレッジへ還流</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- Accordion 2: Official LINE Digest Preview -->
+      <details class="spec-accordion" id="acc-line">
+        <summary>
+          <span class="summary-left">
+            <span class="summary-kicker">設計仕様 02｜動いている感の創出</span>
+            <span>公式LINEダイジェスト配信イメージ（セッション内のリクエスト連動）</span>
+          </span>
+          <span class="summary-chevron" aria-hidden="true">
+            <i data-lucide="chevron-down" width="18" height="18"></i>
+          </span>
+        </summary>
+        <div class="accordion-body">
+          <p style="margin:0;">
+            「今日どのような相談があり、どう視点を広げ、どの支援先につないだか」を匿名化・要約して会員へ届ける配信イメージです。上のチャットで「つなぎリクエスト（LINEダイジェスト掲載可）」を送信すると、下のプレビューに即座に反映されます。
+          </p>
+          <div class="line-frame">
+            <div class="line-header">
+              <span class="line-account">
+                <i data-lucide="message-square" width="18" height="18" aria-hidden="true"></i>
+                <span>公式LINE：YEG石川県連 × 石川県 伴走支援ダイジェスト</span>
+              </span>
+              <span class="status-badge" id="line-dynamic-badge">標準サンプル配信表示中</span>
+            </div>
+            <div class="line-bubble" id="line-digest-preview">
+              <!-- Rendered dynamically by JS -->
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- Accordion 3: Governance & Anonymization Rules -->
+      <details class="spec-accordion" id="acc-gov">
+        <summary>
+          <span class="summary-left">
+            <span class="summary-kicker">設計仕様 03｜安全性と信頼の担保</span>
+            <span>ガバナンス・匿名化ルール ＆ ナレッジ標準スキーマ</span>
+          </span>
+          <span class="summary-chevron" aria-hidden="true">
+            <i data-lucide="chevron-down" width="18" height="18"></i>
+          </span>
+        </summary>
+        <div class="accordion-body">
+          <div class="agency-grid">
+            <div class="agency-tile">
+              <span class="agency-role">ルール 1</span>
+              <span class="agency-name">匿名化・機密情報のマスキング</span>
+              <p class="agency-desc">企業名・個人名・具体的取引先名・詳細な財務/借入/労務トラブル等の機微情報は、ナレッジ登録およびLINE配信の前に必ず伏せるか抽象化します。公開範囲フラグで本人の同意を明確化します。</p>
+            </div>
+            <div class="agency-tile">
+              <span class="agency-role">ルール 2</span>
+              <span class="agency-name">「助言・案内」と「公式判断」の分離</span>
+              <p class="agency-desc">システム出力は「論点整理・事例参照・相談先の候補提示」に留め、補助金採択の保証や法的・税務的・行政的な最終判断ではない旨を明記します。</p>
+            </div>
+            <div class="agency-tile">
+              <span class="agency-role">ルール 3</span>
+              <span class="agency-name">人間による確認ステップ</span>
+              <p class="agency-desc">外部や全会員へ配信する公式LINEダイジェストおよび共有ナレッジは、誤情報・不適切表現・個人情報漏洩を防ぐため、担当者による承認・確認フローを経て公開します。</p>
+            </div>
+          </div>
+
+          <h3 style="margin: var(--space-sm) 0 0; font-size: var(--body-size); font-weight: 700;">ナレッジ標準スキーマ（1件あたりの構造化項目）</h3>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th>整理項目</th>
+                  <th>格納される情報・ルール</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>地域・業種区分</strong></td>
+                  <td>珠洲・輪島・七尾・白山・小松・加賀・広域など地域区分と業種大分類</td>
+                </tr>
+                <tr>
+                  <td><strong>テーマタグ</strong></td>
+                  <td>商圏 ／ 人材 ／ 物流・インフラ ／ 事業承継・後継 ／ DX・業務改善 ／ 資金・価格 ／ その他</td>
+                </tr>
+                <tr>
+                  <td><strong>初期SOS</strong></td>
+                  <td>相談者が最初に口にした表面的な悩み・要望（例：PR補助金や求人広告費がほしい）</td>
+                </tr>
+                <tr>
+                  <td><strong>整理された論点・背景</strong></td>
+                  <td>対話や分析で見えた構造的ボトルネック（物流コスト、原価、暗黙知化、二次交通、年収の壁等）</td>
+                </tr>
+                <tr>
+                  <td><strong>活用した支援・連携先</strong></td>
+                  <td>よろず支援拠点、ILAC、ISICO、石川県 商工労働部、YEG石川県連（単会・仲間）の組み合わせ</td>
+                </tr>
+                <tr>
+                  <td><strong>最初の一歩・経過メモ</strong></td>
+                  <td>明日から試せる具体アクション、相談後に実行された取り組みや気づきのフィードバック</td>
+                </tr>
+                <tr>
+                  <td><strong>公開レベル</strong></td>
+                  <td>全体ナレッジ可 ／ LINEダイジェスト掲載可 ／ 限定共有（関係機関のみ）／ 非公開</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+
+      <!-- Accordion 4: Roadmap & Discussion Points -->
+      <details class="spec-accordion" id="acc-roadmap">
+        <summary>
+          <span class="summary-left">
+            <span class="summary-kicker">設計仕様 04｜スモールスタート</span>
+            <span>段階的導入ロードマップ ＆ 商工労働部との協議ポイント</span>
+          </span>
+          <span class="summary-chevron" aria-hidden="true">
+            <i data-lucide="chevron-down" width="18" height="18"></i>
+          </span>
+        </summary>
+        <div class="accordion-body">
+          <div class="roadmap-grid">
+            <div class="phase-tile">
+              <span class="phase-tag">Phase 1</span>
+              <h4>ナレッジ基盤とプロトタイプ公開</h4>
+              <ul>
+                <li>7月研修272件の声・11/20風会議知見・支援機関整理をナレッジとして整備</li>
+                <li>対話型フロント画面（本プロトタイプ）を公開し、限定メンバーや協議で検証</li>
+              </ul>
+            </div>
+            <div class="phase-tile">
+              <span class="phase-tag">Phase 2</span>
+              <h4>公式LINEダイジェスト配信開始</h4>
+              <ul>
+                <li>相談・ナレッジ更新をもとにした定期ダイジェスト配信をスタート</li>
+                <li>「常に動いているプラットフォーム」としての実感と相談ハードル低下を定着</li>
+              </ul>
+            </div>
+            <div class="phase-tile">
+              <span class="phase-tag">Phase 3</span>
+              <h4>関係機関・YEG石川県連連携の深化</h4>
+              <ul>
+                <li>相談後の経過共有やフィードバックを第2層ナレッジへ還流</li>
+                <li>検索精度・論点整理の質・配信内容を持続的にアップデート</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="knowledge-box">
+            <span class="field-label">商工労働部との協議で確認したい3つの論点（次ステップ）</span>
+            <ol class="knowledge-list" style="margin:0;">
+              <li><strong>体験フロントの画面構成・質問フロー：</strong>事業者が最初に迷わず入力できる言葉づかいと深掘り質問の粒度</li>
+              <li><strong>公式LINEダイジェストの配信頻度とテンプレート：</strong>日次／週次の運用負荷バランスと1通あたりの情報量</li>
+              <li><strong>ナレッジ登録・匿名化・配信確認の運用担当とフロー：</strong>YEG石川県連による相談受け止めと、県・支援機関（よろず・ILAC・ISICO）へのトスアップおよび経過共有の役割分担</li>
+            </ol>
+            <p class="source-note">
+              背景実績：11月20日「風会議」にはYEG石川県連44名・石川県庁職員11名の計55名が参加し、全卓で「最初の一歩」を言語化。アンケートでは「相談のハードルが下がり、頼りになると感じた」の声が多数寄せられました。
+            </p>
+          </div>
+        </div>
+      </details>
+
+    </div>
+  </section>
+
+  <footer class="footer-credit">
+    参照基盤：伴走支援システム仕様書（2026年12月14日）／ 7月研修「現場の声272件」分析 ／ 令和8年11月20日「風会議」第2部 進行台本・討議メモ・達成シート・アンケート結果
+  </footer>
+
+</div>
+
+<api-shim></api-shim>
+<script>
+// =========================================================
+// Knowledge Base & Grounded Case Data (Backtick literals)
+// =========================================================
+const SAMPLE_CASES = [
+  {
+    id: `sample_suzu`,
+    region: `珠洲`,
+    theme: `商圏`,
+    sos: `珠洲の特産品を使った新商品、SNSでバズりそうなのに送料や手数料を引くと利益が全然残らない。単価を上げるためのPR補助金を教えてほしい。`
+  },
+  {
+    id: `sample_wajima`,
+    region: `輪島`,
+    theme: `人材`,
+    sos: `輪島塗の工房を再建したのに、5年後の仕事が見えないし若手の応募もゼロ。見積もりや納品運転に追われて回らない。給料を上げる補助金と全国PR補助金はないか？`
+  },
+  {
+    id: `sample_nanao`,
+    region: `七尾`,
+    theme: `商圏`,
+    sos: `和倉の客足が戻りきらない！観光客を呼び戻すための派手なイベント補助金やPR支援を教えてほしい。敷地内に温泉熱や港に近い加工設備はあるが活用できていない。`
+  },
+  {
+    id: `sample_hakusan`,
+    region: `白山`,
+    theme: `人材`,
+    sos: `近隣の大型工業団地に若手を奪われ3年連続で採用ゼロ。話題の賃上げ補助金は要件が重くて断念した。ベテランの技が伝わらず、子育て世代も定着しない。`
+  },
+  {
+    id: `sample_komatsu`,
+    region: `小松`,
+    theme: `人材`,
+    sos: `新幹線開業で小松駅前にお客さんは増えたのに、人手が足りなくて営業時間を短縮せざるを得ない。大学生バイトが終電で夜シフトに入れず、求人広告の補助金を教えてほしい。`
+  },
+  {
+    id: `sample_kaga`,
+    region: `加賀`,
+    theme: `商圏`,
+    sos: `新幹線が開業したのに思ったほど客が来ない。金沢へ素通りされてしまい、安い団体客ばかりで現場が疲弊している。海外PRや英語スタッフ採用の補助金はないか？`
+  }
+];
+
+const AGENCY_CATALOG = {
+  yorozu: {
+    id: `yorozu`,
+    name: `よろず支援拠点`,
+    role: `経営整理・収支・労務・スモールDX`,
+    desc: `原価・価格転嫁の見直し、事業再構築・収支改善計画の策定、社長業務の棚卸し、小1の壁等に対応した就業規程・シフト設計や小規模DXを伴走整理します。`
+  },
+  ilac: {
+    id: `ilac`,
+    name: `ILAC（いしかわ産業化資源活用推進ファンド／プロ人材等）`,
+    role: `技術継承・マニュアル化・業務標準化`,
+    desc: `副業・兼業プロ人材の活用により、ベテラン職人の技の動画マニュアル化・チャットボット等の仕組み化や、少人数で回る店舗・現場のオペレーションDXを支援します。`
+  },
+  isico: {
+    id: `isico`,
+    name: `ISICO（石川県産業創出支援機構）`,
+    role: `新事業・産学官連携・販路開拓・観光磨き上げ`,
+    desc: `産学官連携による新商品・温泉熱活用等の開発検証、BtoB企業マッチングや全国販路開拓、滞在型観光コンテンツや工芸体験の磨き上げを伴走します。`
+  },
+  pref: {
+    id: `pref`,
+    name: `石川県 商工労働部`,
+    role: `施策接続・広域連携・地域政策への論点還元`,
+    desc: `地域内ワークシェアや二次交通・広域周遊、金融調整（チャレンジ支援枠等）などの制度・関係機関連携のハブとして、現場課題を施策・予算論点へ接続します。`
+  },
+  yeg: {
+    id: `yeg`,
+    name: `YEG石川県連ネットワーク`,
+    role: `単会横断・共同物流・ワークシェア・横の連携`,
+    desc: `各単会の若手経営者同士で相談を受け止め、近隣店舗のワークシェア、共同集荷・トラック相乗り、周辺旅館との周遊バス連携など民間同士の連携を動かします。`
+  }
+};
+
+const CASE_PROFILES = [
+  {
+    key: `suzu`,
+    regions: [`珠洲`],
+    keywords: [`珠洲`, `奥能登`, `送料`, `物流`, `配送`, `ec`, `手数料`, `バズ`, `特産品`, `スイーツ`, `日帰り`, `宿泊`],
+    title: `遠隔地物流コストと滞在消費不足の解消（商圏）`,
+    surfaceSummary: `「PR補助金で単価・認知を上げたい」「ECで売上を伸ばしたい」という表面的な訴え。`,
+    trueIssue: `運送会社の集荷縮小による遠隔地配送コスト増や大手ECモールの高い販売手数料で利益が吹き飛ぶ構造。さらに現地に宿泊・飲食の受け皿が少なく、日帰りで素通りされ高単価な体験消費に結びついていません。`,
+    knowledgeMatches: [
+      `7月研修272件（珠洲エリアは商圏課題率93.3%）：遠隔地ゆえの物流コスト増が利益を圧迫し、宿泊・夜の受け皿不足による日帰り素通りが共通のボトルネックでした。`,
+      `11/20風会議 第1卓（珠洲卓）達成シート・アンケート：「大手ECモールほど販売手数料が重く採算が合わない」「個別企業だけでなく町づくりの視点も必要」「まず諸経費の見直しと値付けを考え直す」というリアルな声が上がりました。`
+    ],
+    agencies: [`yorozu`, `yeg`, `isico`],
+    orderNote: `まず「よろず支援拠点」で送料・手数料込みの適正価格を設計し、次に「YEG石川県連仲間」と共同集荷・相乗り物流を組み、並行して「ISICO」で常温高付加価値ギフトや滞在型体験へ展開する順序が有効です。`,
+    firstStep: `自社の商品ごとに「配送運賃＋EC販売手数料」を差し引いた実質粗利を1枚に書き出し、来週中に「よろず支援拠点」へ価格再設計の相談予約を入れる（同時に近隣のYEG石川県連仲間へ共同配送の打診をする）。`,
+    followups: [
+      `EC手数料と送料を含めた価格見直しをよろず支援拠点にどう相談すればよい？`,
+      `YEG石川県連の仲間と共同物流や滞在型コンテンツを組む具体例を知りたい`,
+      `日帰り素通りを防ぐための常温ギフトや体験企画の進め方は？`
+    ]
+  },
+  {
+    key: `wajima`,
+    regions: [`輪島`],
+    keywords: [`輪島`, `輪島塗`, `伝統工芸`, `職人`, `筆頭`, `後継`, `工房`, `見積`, `納品`, `外注`, `暗黙知`, `プレイング`],
+    title: `社長の業務過多解消と技術可視化・BtoB販路再建（人材×商圏）`,
+    surfaceSummary: `「給料アップの補助金や全国向けのPR補助金で若手を採用したい」という表面的な訴え。`,
+    trueIssue: `ベテラン職人の引退が迫る中で技が暗黙知化しており、関連業者・外注先の減少で大きな受注を断らざるを得ない状態。社長自身が運転や見積もり等の雑務に追われ、業務と課題の可視化・技術承継・新販路開拓が止まっています。`,
+    knowledgeMatches: [
+      `7月研修272件（輪島エリアは商圏率87.0%・人材率43.5%の複合課題）：技術承継だけでなく「5年後・10年後の仕事量」「見積もり・施工パートナー不足」が表裏一体と指摘されました。`,
+      `11/20風会議 第2卓（輪島卓）討議メモ・達成シート：「伝統文化を残すのか会社・商売を残すのか経営の軸を選ぶ」「社長の事務や周辺業務はAI・ソフトでDX化し、まずはAIに自社の現状と課題を『食わせて』可視化・壁打ちする」が最初の一歩に選ばれました。`
+    ],
+    agencies: [`yorozu`, `ilac`, `isico`],
+    orderNote: `まず「よろず支援拠点」で社長の抱え込み業務を棚卸しして時間を創出し、次に「ILAC（副業・兼業プロ人材）」で職人技を動画・手順書として可視化、その上で「ISICO・商工労働部」とBtoB全国販路を開拓します。`,
+    firstStep: `社長が1週間で行っている雑務（見積・経理・運転など）を箇条書きで洗い出し、AIへの壁打ちまたは「よろず支援拠点」への業務棚卸し相談を申し込む。`,
+    followups: [
+      `社長の業務棚卸しとIT・AI活用をどこから始めるべき？`,
+      `ILACの副業・兼業プロ人材による「職人技の動画マニュアル化」の進め方は？`,
+      `若手が将来戻りたくなる発信やBtoB受注の広げ方は？`
+    ]
+  },
+  {
+    key: `nanao`,
+    regions: [`七尾`],
+    keywords: [`七尾`, `和倉`, `能登島`, `温泉熱`, `地熱`, `七尾港`, `七尾湾`, `養殖`, `水産`, `冷凍`, `イベント`, `観光一本足`],
+    title: `観光一本足からの脱却と地域資源（海・温泉熱）BtoB転換（商圏）`,
+    surfaceSummary: `「和倉の客足が戻らないため、観光客を呼び戻すイベント補助金やPR支援がほしい」という訴え。`,
+    trueIssue: `観光客の波に左右される「観光一本足打法」の収益構造が限界を迎えており、原価高騰と設備返済で資金繰りが圧迫。目の前にある七尾港・水産加工力・未利用の温泉熱を活かした通年BtoB事業へ転換する事業計画と資金調達の道筋が描けていません。`,
+    knowledgeMatches: [
+      `7月研修272件（七尾エリアは商圏課題率80.0%）：「観光以外の産業の柱を持たないとダメだ」「七尾港や温泉熱を活用した養殖・地域内資金還流」が本音として語られました。`,
+      `11/20風会議 第3卓（七尾卓）達成シート・アンケート：「能登島や地域の温泉熱を活用した七尾湾養殖など固有の強みがある」「生鮮は難しいため冷凍加工品へシフトし全国販路へ」「チャレンジ支援枠の規模感も踏まえよろず支援拠点で事業計画を専門化する」との議論が出ました。`
+    ],
+    agencies: [`yorozu`, `isico`, `pref`],
+    orderNote: `まず「よろず支援拠点」で借入返済と観光以外の事業再構築・収支計画を練り、次に「ISICO・産学官連携」で温泉熱養殖や冷凍加工商品の技術検証と販路開拓を進め、「商工労働部・地域金融機関」のチャレンジ支援枠・金融調整につなぎます。`,
+    firstStep: `観光売上に依存しない強み（加工設備の稼働余力・冷凍加工・温泉熱等）を棚卸しし、「よろず支援拠点」へ事業再構築と収支計画整理の相談予約を入れる。`,
+    followups: [
+      `生鮮から冷凍加工品・BtoB取引へ切り替える際の収支計画の作り方は？`,
+      `ISICOや県水産研究機関との産学官連携はどう相談すればよい？`,
+      `チャレンジ支援枠や地域金融機関との資金調整の進め方は？`
+    ]
+  },
+  {
+    key: `hakusan`,
+    regions: [`白山`],
+    keywords: [`白山`, `酒造`, `醸造`, `杜氏`, `賃上げ`, `4%`, `小1の壁`, `子育て`, `中間層`, `定着`, `マニュアル`, `チャットボット`],
+    title: `無理な賃上げ競争からの脱却と中間層育成・柔軟シフト設計（人材）`,
+    surfaceSummary: `「大手に負けないよう賃上げ補助金で給料を上げれば若手が来るはず」という訴え。`,
+    trueIssue: `年4%の継続賃上げ要件が中小企業の収益力に対して重く断念。現場ではベテラン技術のブラックボックス化に加え、中間層の育成不足、求職者への仕事イメージ伝達不足、さらに「小1の壁」など旧態依然とした労務環境により若手・女性社員が定着していません。`,
+    knowledgeMatches: [
+      `7月研修272件（白山エリアは人材課題率45.5%）：「賃上げ補助金の要件が重すぎて見送った」「小1の壁」「規模に合わない汎用DXセミナーは使えない」という制度と現場のミスマッチが核心でした。`,
+      `11/20風会議 第4卓（白山卓）討議メモ・アンケート：「ベテランは教えたくても伝え方が分からない」「業務を細分化しチャットボット等も使ってブラックボックスを解消」「中間層の外部研修」「よろず支援拠点でハローワーク・求人媒体の見せ方を整理する」が挙げられました。`
+    ],
+    agencies: [`ilac`, `yorozu`, `pref`],
+    orderNote: `まず「ILAC」でベテラン技を業務細分化・マニュアル化（動画や社内チャットボット活用）して教育負荷を下げ、「よろず支援拠点」で自社規模に合うスモールDX・子育て両立の勤務規程・求人表現を整え、中間層研修や柔軟シフト採用へ接続します。`,
+    firstStep: `業務を15分〜1時間単位に分解して「誰でも担える工程」を3つ選び、「よろず支援拠点」へ両立支援規程・求人の見せ方改善を相談（または中間層育成研修を検討）する。`,
+    followups: [
+      `ベテランの抵抗なく技術マニュアル化やチャットボット化を進めるコツは？`,
+      `「小1の壁」に対応した短時間ジョブ型シフトはどう設計する？`,
+      `よろず支援拠点で求人票や中間層育成をどう相談できる？`
+    ]
+  },
+  {
+    key: `komatsu`,
+    regions: [`小松`],
+    keywords: [`小松`, `駅前`, `飲食`, `アルバイト`, `バイト`, `大学生`, `終電`, `22時`, `年収の壁`, `社会保険`, `ワークシェア`, `タイミー`, `空き家`],
+    title: `個店採用の限界突破：エリア内ワークシェアと少人数DX（人材）`,
+    surfaceSummary: `「駅前にお客さんは増えたのに人が足りない。若者が飛びつく求人広告の補助金がほしい」という訴え。`,
+    trueIssue: `学生アルバイトが終電制約（22時台）で夜シフトに入れず、時給を上げても「年収・社会保険の壁」で労働時間がセーブされる構造。1店舗単独での採用やアナログな配膳・会計オペレーションに限界が来ています。`,
+    knowledgeMatches: [
+      `7月研修272件（小松エリアは商圏70.9%・人材35.4%）：「飲食バイトの8割を占める大学生の終電問題」「店舗間で時間帯をずらすエリア内ワークシェア」「手取りが増えない問題」が白熱しました。`,
+      `11/20風会議 第5卓（小松卓）達成シート：「1店舗単独の採用に限界があり近隣店舗との労働力共有（ワークシェア）が必要」「終電制約には送迎チャーターや空き家活用（学生居住支援）」「スキマバイト（タイミー等）と公的支援を組み合わせる」が導かれました。`
+    ],
+    agencies: [`yorozu`, `yeg`, `ilac`, `pref`],
+    orderNote: `「よろず支援拠点」で税の壁を踏まえたシフト・福利厚生（まかない等）を設計し、「YEG石川県連の駅前仲間・市・商工労働部」と昼夜店舗間のエリア内ワークシェアや学生居住・終電対策を協議、並行して「ILACプロ人材」でモバイルオーダー等の少人数DXを導入します。`,
+    firstStep: `近隣のYEG石川県連の飲食店仲間（昼中心のカフェと夜中心の居酒屋等）に声をかけ、スタッフの時間帯融通・送迎シェアのミニ勉強会（および市・よろず窓口への相談）を来週設定する。`,
+    followups: [
+      `ライバル店同士でエリア内ワークシェアを成立させる工夫は？`,
+      `時給アップ以外で「年収の壁」に配慮した福利厚生やシフト設計とは？`,
+      `モバイルオーダーなど少人数で回るオペレーションDXの初期負担は？`
+    ]
+  },
+  {
+    key: `kaga`,
+    regions: [`加賀`],
+    keywords: [`加賀`, `加賀温泉`, `新幹線`, `素通り`, `敦賀`, `二次交通`, `バス`, `タクシー`, `団体客`, `インバウンド`, `周遊`, `旅館`, `夜間`],
+    title: `新幹線素通り対策と二次交通連携・高付加価値体験転換（商圏）`,
+    surfaceSummary: `「新幹線が来たのに客が来ない。海外PRや英語スタッフ採用の補助金がほしい」という訴え。`,
+    trueIssue: `関西直通特急の廃止（敦賀乗り換え）で観光客が金沢へ素通りし、駅から温泉街・体験施設への二次交通が弱く高額なため個人客が回遊しません。結果、利益率の低い従来型団体客の受け入れで現場が疲弊しています。`,
+    knowledgeMatches: [
+      `7月研修272件（加賀エリアは商圏課題率78.8%）：「敦賀乗り換えで金沢素通り」「二次交通の高額・不便さ」「団体客の薄利多売による疲弊」が最大の論点でした。`,
+      `11/20風会議 第6卓（加賀卓）アンケート：「各温泉旅館のバスを出し合って温泉街・各旅館を周遊するルートをつくれば効率よく送迎できる」「現状を当たり前にせず違う角度から見る」といった現場発の連携案が共有されました。`
+    ],
+    agencies: [`yorozu`, `yeg`, `isico`, `pref`],
+    orderNote: `まず「よろず支援拠点」で薄利な団体依存から高単価プレミアム体験へ商品設計を見直し、次に「YEG石川県連・商工労働部（広域観光・二次交通連携）」で旅館間送迎バスの共同運行やデジタル周遊パスを検討、「ISICO」で夜間景観・工芸体験を磨き上げます。`,
+    firstStep: `近隣の若手旅館経営者やYEG石川県連仲間と集まり、「各社の送迎バス・スタッフを出し合う温泉街周遊ルート」と「高単価体験パック」の試行案を話し合う。`,
+    followups: [
+      `旅館同士で送迎バスを出し合う二次交通連携をどう始める？`,
+      `薄利な団体客モデルから個人向け高付加価値体験へ切り替えるコツは？`,
+      `金沢滞在客や他地域（七尾等）と組む広域周遊タイアップのアイデアは？`
+    ]
+  }
+];
+
+const FALLBACK_DX_PROFILE = {
+  key: `general_dx`,
+  regions: [`広域`],
+  keywords: [`dx`, `it`, `デジタル`, `ai`, `アナログ`, `業務`, `事務`, `経理`, `自動化`, `省人`],
+  title: `自社規模に合ったスモールDXと業務の可視化（DX・業務改善）`,
+  surfaceSummary: `「デジタル化やIT導入を進めたいが何から手をつければよいか分からない／高額システムは使えない」という悩み。`,
+  trueIssue: `大手向けの汎用ITセミナーや高額システムを導入しても、現場の業務が棚卸し・標準化されていないと定着しません。まずは業務の細分化と負担の大きい反復作業の特定が必要です。`,
+  knowledgeMatches: [
+    `7月研修272件の知見：「事業規模がバラバラな汎用DXセミナーは参考にならない」「自社規模に合った伴走支援が必要」という現場の声が多数寄せられました。`,
+    `11/20風会議の討議知見：「経理・見積などの周辺事務こそソフトやAIで省力化する」「まずはAIに自社の現状と課題を『食わせて』可視化・壁打ちしてみる」という実践的な一歩が好評でした。`
+  ],
+  agencies: [`yorozu`, `ilac`, `yeg`],
+  orderNote: `「よろず支援拠点」で現行業務を棚卸しして優先課題を見極め、「ILAC」の副業・兼業プロ人材でスモールDXやマニュアル化を実行し、「YEG石川県連」で同規模企業の導入事例を学び合うのが近道です。`,
+  firstStep: `毎日・毎週繰り返している手作業（転記・見積・集計）を3つ書き出し、「よろず支援拠点」へ自社規模に合うスモールDX相談を申し込む。`,
+  followups: [
+    `まず無料で試せるAI・デジタル業務整理のステップを知りたい`,
+    `ILACの副業・兼業プロ人材にどこまで業務を切り出せる？`,
+    `YEG石川県連の同業・近隣企業でDXに成功している連携方法は？`
+  ]
+};
+
+const FALLBACK_COST_PROFILE = {
+  key: `general_cost`,
+  regions: [`広域`],
+  keywords: [`資金`, `借入`, `返済`, `原価`, `値上げ`, `価格`, `利益`, `赤字`, `資金繰り`, `融資`],
+  title: `原価・手数料構造の棚卸しと適正な価格転嫁・資金計画（資金・価格）`,
+  surfaceSummary: `「売上はあるのに利益が残らない」「原価高騰と返済で資金繰りが厳しい／補助金を当てたい」という悩み。`,
+  trueIssue: `補助金は採択や入金までに時間がかかり、単発では根本の収益構造は変わりません。配送費・決済手数料・原材料・人件費を含めた商品ごとの採算可視化と、価格見直し・返済スケジュール調整の組み合わせが必要です。`,
+  knowledgeMatches: [
+    `7月研修272件の知見：補助金頼みの対症療法ではなく、原価・物流・価格転嫁の構造を見直して「通年で利益が残る体質」へ転換する重要性が各地で指摘されました。`,
+    `11/20風会議の成果：「補助金について調べる前に、まず諸経費の見直しや値付けを考え直す」「よろず支援拠点を使い倒して金融機関に納得してもらえる収支計画を作る」ことが共通の気づきになりました。`
+  ],
+  agencies: [`yorozu`, `pref`, `isico`],
+  orderNote: `「よろず支援拠点」で商品別原価と収支改善計画を策定し、設備投資や返済猶予（リスケ）を含む資金調整は「商工労働部・地域金融機関」の支援枠と連携、高付加価値化や新販路は「ISICO」へつなぎます。`,
+  firstStep: `主力商品・サービスの「販売価格・直接原価・送料・手数料」を一覧表にし、「よろず支援拠点」へ収支改善・価格転嫁の相談予約を入れる。`,
+  followups: [
+    `金融機関に納得してもらえる収支改善計画の要点は？`,
+    `既存顧客に離れられずに値上げ・価格転嫁を進める工夫は？`,
+    `設備投資が必要な場合のチャレンジ支援枠や信用保証の相談手順は？`
+  ]
+};
+
+const DEFAULT_LINE_ITEMS = [
+  {
+    regionTheme: `珠洲・商圏`,
+    sos: `特産品がSNSで売れそうなのに送料とEC手数料で利益が残らない`,
+    insight: `PR補助金ではなく「原価・送料の再計算（よろず支援拠点）」×「YEG石川県連仲間とのトラック相乗り共同物流」へ視点を転換。`,
+    step: `主力商品の実質粗利（運賃・手数料差引後）を1枚に整理し、近隣事業者と配送シェアを相談してみる。`
+  },
+  {
+    regionTheme: `白山・人材`,
+    sos: `賃上げ補助金は要件が重く断念。若手が採れずベテラン技術も伝わらない`,
+    insight: `給与競争から離れ、「ILACで業務細分化・動画/チャットボット化」×「よろず支援拠点で小1の壁対応の柔軟シフト・求人表現改善」へ接続。`,
+    step: `自社の作業を15分単位で分解し、短時間・未経験でも担える工程を3つ切り出してみる。`
+  }
+];
+
+// =========================================================
+// State Management
+// =========================================================
+let appState = {
+  messages: [],
+  requests: [],
+  lastProfileKey: `suzu`
+};
+
+let isResponding = false;
+
+function generateId(prefix) {
+  return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+}
+
+function formatTimeNow() {
+  const d = new Date();
+  const hh = String(d.getHours()).padStart(2, `0`);
+  const mm = String(d.getMinutes()).padStart(2, `0`);
+  return `${hh}:${mm}`;
+}
+
+function escapeHtml(str) {
+  if (typeof str !== `string`) return ``;
+  return str
+    .replace(/&/g, `&amp;`)
+    .replace(/</g, `&lt;`)
+    .replace(/>/g, `&gt;`)
+    .replace(/"/g, `&quot;`)
+    .replace(/'/g, `&#39;`);
+}
+
+function anonymizeText(raw) {
+  let clean = raw.trim();
+  clean = clean.replace(/(?:株式会社|有限会社|合同会社)[^\s、。]{1,15}/g, `（県内事業者）`);
+  clean = clean.replace(/[^\s、。]{1,10}(?:株式会社|有限会社|合同会社)/g, `（県内事業者）`);
+  clean = clean.replace(/\d{2,4}-\d{2,4}-\d{3,4}/g, `（連絡先非表示）`);
+  if (clean.length > 90) {
+    clean = `${clean.slice(0, 88)}…`;
+  }
+  return clean;
+}
+
+// =========================================================
+// Matching & Response Engine
+// =========================================================
+function detectRegionAndTheme(text, selectedRegion, selectedTheme) {
+  const lower = text.toLowerCase();
+  let region = selectedRegion !== `auto` ? selectedRegion : ``;
+  let theme = selectedTheme !== `auto` ? selectedTheme : ``;
+
+  if (!region) {
+    if (lower.includes(`珠洲`) || lower.includes(`奥能登`)) region = `珠洲`;
+    else if (lower.includes(`輪島`)) region = `輪島`;
+    else if (lower.includes(`七尾`) || lower.includes(`和倉`) || lower.includes(`能登島`)) region = `七尾`;
+    else if (lower.includes(`白山`) || lower.includes(`松任`)) region = `白山`;
+    else if (lower.includes(`小松`)) region = `小松`;
+    else if (lower.includes(`加賀`) || lower.includes(`温泉郷`)) region = `加賀`;
+    else region = `県内広域`;
+  }
+
+  if (!theme) {
+    const hrWords = [`採用`, `人手`, `バイト`, `定着`, `離職`, `求人`, `賃上げ`, `職人`, `後継`, `承継`, `教育`, `中間層`, `シフト`, `小1の壁`, `年収の壁`];
+    const dxWords = [`dx`, `it`, `デジタル`, `マニュアル`, `チャットボット`, `ai`, `省人`, `自動化`];
+    const costWords = [`利益`, `赤字`, `原価`, `送料`, `手数料`, `値上げ`, `価格`, `借入`, `返済`, `資金`];
+    const marketWords = [`観光`, `客足`, `素通り`, `新幹線`, `販路`, `ec`, `pr`, `イベント`, `交通`, `バス`, `物流`, `養殖`, `btob`, `団体`];
+
+    const hrScore = hrWords.filter(w => lower.includes(w)).length;
+    const dxScore = dxWords.filter(w => lower.includes(w)).length;
+    const costScore = costWords.filter(w => lower.includes(w)).length;
+    const marketScore = marketWords.filter(w => lower.includes(w)).length;
+
+    if (hrScore > 0 && marketScore > 0) theme = `人材×商圏`;
+    else if (hrScore >= marketScore && hrScore >= dxScore && hrScore >= costScore && hrScore > 0) theme = `人材`;
+    else if (marketScore >= hrScore && marketScore > 0) theme = `商圏`;
+    else if (dxScore > 0) theme = `DX・業務改善`;
+    else if (costScore > 0) theme = `資金・価格`;
+    else theme = `商圏・経営全般`;
+  }
+
+  return { region, theme };
+}
+
+function matchProfile(text, region, theme) {
+  const lower = text.toLowerCase();
+  let best = null;
+  let bestScore = -1;
+
+  for (const prof of CASE_PROFILES) {
+    let score = 0;
+    if (prof.regions.includes(region)) score += 6;
+    for (const kw of prof.keywords) {
+      if (lower.includes(kw)) score += 2;
+    }
+    if (score > bestScore) {
+      bestScore = score;
+      best = prof;
+    }
+  }
+
+  if (bestScore >= 2 && best) {
+    return best;
+  }
+
+  if (theme.includes(`DX`) || lower.includes(`dx`) || lower.includes(`ai`) || lower.includes(`it`)) {
+    return FALLBACK_DX_PROFILE;
+  }
+  if (theme.includes(`資金`) || lower.includes(`利益`) || lower.includes(`原価`) || lower.includes(`借入`)) {
+    return FALLBACK_COST_PROFILE;
+  }
+  if (theme.includes(`人材`)) {
+    return CASE_PROFILES[3];
+  }
+  return CASE_PROFILES[0];
+}
+
+function buildFollowupReply(userText, lastKey) {
+  const profile = [...CASE_PROFILES, FALLBACK_DX_PROFILE, FALLBACK_COST_PROFILE].find(p => p.key === lastKey) || CASE_PROFILES[0];
+  const lower = userText.toLowerCase();
+
+  let answer = ``;
+  let nextTips = [];
+
+  if (lower.includes(`よろず`) || lower.includes(`相談`) || lower.includes(`準備`) || lower.includes(`計画`) || lower.includes(`価格`)) {
+    answer = `<strong>よろず支援拠点への相談をスムーズにする準備ポイント</strong><br>完璧な資料は不要です。まずは次の3点だけ手元メモにしておくと、初回の無料相談で具体的な収支見直しや計画整理まで一気に進みます。<br>① 現在の主力商品・サービス別の売上と粗利感（送料や手数料を含む）<br>② いちばん時間を奪われている業務やボトルネック（例：夜シフト、見積作成、配送など）<br>③ 1年後にどうなっていたいかの目安（例：BtoB比率を増やす、週15時間を確保する）`;
+    nextTips = [
+      `YEG石川県連の仲間と連携する際の声かけ方法は？`,
+      `ILACやISICOとはどのタイミングで並行相談すべき？`
+    ];
+  } else if (lower.includes(`yeg`) || lower.includes(`仲間`) || lower.includes(`シェア`) || lower.includes(`共同`) || lower.includes(`周遊`) || lower.includes(`バス`)) {
+    answer = `<strong>YEG石川県連ネットワークを活かした「仲間連携」の動かし方</strong><br>1社単独では解決しにくい課題（遠隔地の配送コスト、飲食店の人手不足、温泉街の二次交通など）は、同業・異業種の若手経営者同士で組むと一気に現実解になります。<br>・<strong>時間帯のずらし連携：</strong>昼営業のカフェと夜営業の居酒屋でスタッフを融通するエリア内ワークシェア<br>・<strong>相乗り・共同運行：</strong>近隣事業者の荷物をまとめる共同集荷や、複数旅館で送迎バスを出し合う周遊ルート<br>まずは単会内の顔見知り2〜3社へ「同じ悩みがないか」声をかけることが最初の一歩です。`;
+    nextTips = [
+      `行政（商工労働部・市）を交えて協議する際のポイントは？`,
+      `この相談内容を「つなぎリクエスト」で送信したい`
+    ];
+  } else if (lower.includes(`ilac`) || lower.includes(`プロ人材`) || lower.includes(`マニュアル`) || lower.includes(`チャットボット`) || lower.includes(`dx`) || lower.includes(`ai`)) {
+    answer = `<strong>ILAC（副業・兼業プロ人材）＆ スモールDXの進め方</strong><br>大企業向けの汎用システムを入れる前に、「業務の細分化」と「小規模な見える化」から始めるのが石川県内の中小企業に合うアプローチです。<br>・<strong>技術・ノウハウの可視化：</strong>週1回程度関わる副業プロ人材が、ベテラン職人に敬意を持ってインタビューしながら短尺動画マニュアルや社内チャットボット用データを作成<br>・<strong>負荷の軽い省人化：</strong>月額数千円台のモバイルオーダーや、社長の周辺事務へのAI壁打ち活用から試行`;
+    nextTips = [
+      `よろず支援拠点での事前棚卸しはどう進める？`,
+      `補助金の要件が重い場合の現実的な打ち手は？`
+    ];
+  } else if (lower.includes(`isico`) || lower.includes(`産学官`) || lower.includes(`冷凍`) || lower.includes(`販路`) || lower.includes(`体験`) || lower.includes(`チャレンジ`)) {
+    answer = `<strong>ISICO・産学官連携・金融調整の活用ポイント</strong><br>新しい柱（BtoB冷凍加工、温泉熱養殖、高単価な体験コンテンツ）をつくる際は、単独で設備投資に踏み切る前に技術検証と販路の仮説を固めることが重要です。<br>・<strong>ISICO・研究機関：</strong>県水産総合センターや大学との技術マッチング、バイヤー視点での商品磨き上げ<br>・<strong>金融調整：</strong>よろず支援拠点で収支計画を固めた上で、地域金融機関や信用保証のチャレンジ支援枠・返済猶予（リスケ）を組み合わせてリスクを抑えます。`;
+    nextTips = [
+      `よろず支援拠点への相談前に整理すべき3点は？`,
+      `YEG石川県連の仲間と共同で動くメリットは？`
+    ];
+  } else {
+    answer = `<strong>「${escapeHtml(profile.title)}」に関する深掘り整理</strong><br>いただいた追加の視点は、まさに現場の「真の課題」を具体化する重要な要素です。${escapeHtml(profile.orderNote)}<br><br>この内容を踏まえて、すぐ下（直前の回答カード内）の<strong>「④ 相談・つなぎリクエスト送信」</strong>から関係機関やYEG石川県連への接続希望をテスト送信していただくことも可能です。`;
+    nextTips = [
+      `よろず支援拠点に相談する前に何を準備すべき？`,
+      `YEG石川県連の仲間と組める具体的な連携例は？`
+    ];
+  }
+
+  return {
+    id: generateId(`msg`),
+    role: `assistant`,
+    kind: `followup`,
+    time: formatTimeNow(),
+    profileKey: profile.key,
+    htmlBody: answer,
+    followups: nextTips
+  };
+}
+
+function buildCaseResponse(userText, region, theme) {
+  const profile = matchProfile(userText, region, theme);
+  const agencies = profile.agencies.map(id => AGENCY_CATALOG[id]).filter(Boolean);
+
+  return {
+    id: generateId(`msg`),
+    role: `assistant`,
+    kind: `analysis`,
+    time: formatTimeNow(),
+    region,
+    theme,
+    userSos: userText,
+    profileKey: profile.key,
+    caseTitle: profile.title,
+    surfaceSummary: profile.surfaceSummary,
+    trueIssue: profile.trueIssue,
+    knowledgeMatches: profile.knowledgeMatches,
+    agencies,
+    orderNote: profile.orderNote,
+    firstStep: profile.firstStep,
+    followups: profile.followups,
+    requestSubmitted: false,
+    submittedPayload: null
+  };
+}
+
+// =========================================================
+// Rendering Functions
+// =========================================================
+function renderWelcomeMessage() {
+  return `
+    <div class="msg-row assistant">
+      <div class="msg-sender">
+        <span class="sender-tag">伴走支援プラットフォーム</span>
+        <span>ガイド</span>
+      </div>
+      <div class="assistant-tile welcome-intro">
+        <p>
+          こんにちは。<strong>風会議発・伴走支援プラットフォーム（YEG石川県連 × 石川県・関係支援機関）</strong>です。
+        </p>
+        <p>
+          下の入力欄に<strong>今のモヤモヤや困りごと（初期SOS）</strong>を自由に入力するか、サンプル入力チップをクリックしてください。7月研修の<strong>272件の現場の声</strong>と11月20日<strong>「風会議」</strong>の実践知見をもとに、論点整理・最適な支援機関・明日から試せる最初の一歩をご案内します。
+        </p>
+        <div class="notice-strip">
+          <i data-lucide="shield-check" width="16" height="16" aria-hidden="true" style="flex-shrink:0; margin-top:2px; color:var(--primary);"></i>
+          <span>本システムの出力は「論点整理・事例参照・相談先の候補提示」です。補助金採択の保証や法的・税務的・行政的な最終判断を行うものではありません。</span>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderUserMessage(msg) {
+  const metaHtml = (msg.region || msg.theme)
+    ? `<div class="user-bubble-meta">
+        ${msg.region ? `<span class="user-meta-chip">地域: ${escapeHtml(msg.region)}</span>` : ``}
+        ${msg.theme ? `<span class="user-meta-chip">テーマ: ${escapeHtml(msg.theme)}</span>` : ``}
+       </div>`
+    : ``;
+
+  return `
+    <div class="msg-row user" id="${escapeHtml(msg.id)}">
+      <div class="msg-sender">
+        <span>${escapeHtml(msg.time || ``)}</span>
+        <span class="sender-tag">あなたの相談入力</span>
+      </div>
+      <div class="user-bubble">
+        ${metaHtml}
+        <div>${escapeHtml(msg.text).replace(/\n/g, `<br>`)}</div>
+      </div>
+    </div>
+  `;
+}
+
+function renderAnalysisMessage(msg) {
+  const agenciesHtml = msg.agencies.map(ag => `
+    <div class="agency-tile">
+      <div class="agency-name">
+        <span>${escapeHtml(ag.name)}</span>
+      </div>
+      <span class="agency-role">${escapeHtml(ag.role)}</span>
+      <p class="agency-desc">${escapeHtml(ag.desc)}</p>
+    </div>
+  `).join(``);
+
+  const knowledgeHtml = msg.knowledgeMatches.map(item => `<li>${escapeHtml(item)}</li>`).join(``);
+
+  const followupChipsHtml = (msg.followups || []).map((q, idx) => `
+    <button type="button" class="chip-btn" onclick="sendFollowup('${escapeHtml(msg.id)}', ${idx})">
+      <i data-lucide="corner-down-right" width="14" height="14" aria-hidden="true"></i>
+      <span>${escapeHtml(q)}</span>
+    </button>
+  `).join(``);
+
+  const recommendedAgencyIds = msg.agencies.map(a => a.id);
+  const allAgencyList = [
+    { id: `yorozu`, label: `よろず支援拠点` },
+    { id: `ilac`, label: `ILAC（プロ人材等）` },
+    { id: `isico`, label: `ISICO` },
+    { id: `pref`, label: `石川県 商工労働部` },
+    { id: `yeg`, label: `YEG石川県連（単会・仲間）` }
+  ];
+
+  const savedTargets = (msg.requestSubmitted && msg.submittedPayload) ? msg.submittedPayload.targets : null;
+  const savedVis = (msg.requestSubmitted && msg.submittedPayload) ? msg.submittedPayload.visibility : `line_ok`;
+  const savedMemo = (msg.requestSubmitted && msg.submittedPayload && msg.submittedPayload.memoText) ? msg.submittedPayload.memoText : ``;
+
+  const checkboxesHtml = allAgencyList.map(item => {
+    const isChecked = savedTargets
+      ? savedTargets.includes(item.label)
+      : recommendedAgencyIds.includes(item.id);
+    const checkedAttr = isChecked ? `checked` : ``;
+    return `
+      <label class="check-pill">
+        <input type="checkbox" name="agency_${escapeHtml(msg.id)}" value="${escapeHtml(item.label)}" ${checkedAttr}>
+        <span>${escapeHtml(item.label)}</span>
+      </label>
+    `;
+  }).join(``);
+
+  let handoffResultHtml = ``;
+  if (msg.requestSubmitted && msg.submittedPayload) {
+    const p = msg.submittedPayload;
+    handoffResultHtml = `
+      <div class="inline-feedback success" role="status">
+        <strong>つなぎリクエストを送信しました（デモ記録済・${escapeHtml(p.submittedAt)}）</strong><br>
+        ・希望連携先：${escapeHtml(p.targets.join(` ／ `))}<br>
+        ・公開範囲：${escapeHtml(p.visibilityLabel)}<br>
+        ・匿名化処理済みサマリー：「${escapeHtml(p.anonymizedSummary)}」<br>
+        ${p.includeLine ? `※下の「公式LINEダイジェスト配信イメージ」アコーディオンに本日の相談ハイライトとして反映されました。` : `※「LINE配信なし／限定共有」のため公式LINEダイジェストには掲載されません。`}
+      </div>
+    `;
+  }
+
+  return `
+    <div class="msg-row assistant" id="${escapeHtml(msg.id)}">
+      <div class="msg-sender">
+        <span class="sender-tag">伴走支援プラットフォーム応答</span>
+        <span>${escapeHtml(msg.region)} ｜ ${escapeHtml(msg.theme)} ｜ ${escapeHtml(msg.time)}</span>
+      </div>
+      <div class="assistant-tile">
+
+        <!-- Step indicator -->
+        <div class="step-flow" aria-label="対話処理ステップ">
+          <span class="step-pill">1. 初期SOS受付</span>
+          <span class="step-arrow" aria-hidden="true">→</span>
+          <span class="step-pill">2. 272件ナレッジ照合</span>
+          <span class="step-arrow" aria-hidden="true">→</span>
+          <span class="step-pill">3. 支援方向性・最初の一歩</span>
+        </div>
+
+        <!-- 1. True Issue Analysis -->
+        <div class="resp-section">
+          <h3 class="resp-heading">
+            <span class="resp-num">1</span>
+            <span>論点・真の課題の整理：${escapeHtml(msg.caseTitle)}</span>
+          </h3>
+          <div class="issue-compare">
+            <div class="sub-tile">
+              <span class="sub-tile-label signal">入力された初期SOS（表面的な悩み）</span>
+              <p>${escapeHtml(msg.userSos)}</p>
+              <p style="margin-top:var(--space-xs); color:var(--on-surface-variant); font-size:0.85rem;">
+                見立て：${escapeHtml(msg.surfaceSummary)}
+              </p>
+            </div>
+            <div class="sub-tile">
+              <span class="sub-tile-label primary">背景にある構造的ボトルネック（真の課題）</span>
+              <p>${escapeHtml(msg.trueIssue)}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Knowledge Match -->
+        <div class="resp-section">
+          <h3 class="resp-heading">
+            <span class="resp-num">2</span>
+            <span>過去ナレッジ（272件の現場の声・風会議知見）との照合</span>
+          </h3>
+          <div class="knowledge-box">
+            <div class="knowledge-meta">
+              <span class="tag-chip">地域区分: ${escapeHtml(msg.region)}</span>
+              <span class="tag-chip">テーマ: ${escapeHtml(msg.theme)}</span>
+              <span class="tag-chip neutral">全10卓272件中 商圏74.4% / 人材37.0%</span>
+            </div>
+            <ul class="knowledge-list">
+              ${knowledgeHtml}
+            </ul>
+            <p class="source-note">出典：7月研修「272件の現場の声」分析データ、および令和8年11月20日「風会議」当日討議メモ・ミッション達成シート</p>
+          </div>
+        </div>
+
+        <!-- 3. Support Agencies & First Step -->
+        <div class="resp-section">
+          <h3 class="resp-heading">
+            <span class="resp-num">3</span>
+            <span>最適な支援機関・連携先 ＆ 明日から試せる「最初の一歩」</span>
+          </h3>
+          <div class="agency-grid">
+            ${agenciesHtml}
+          </div>
+          <div class="sub-tile">
+            <span class="sub-tile-label primary">支援連携の順番・組み合わせ方針</span>
+            <p>${escapeHtml(msg.orderNote)}</p>
+          </div>
+          <div class="first-step-tile">
+            <span class="first-step-label">
+              <i data-lucide="footprints" width="16" height="16" aria-hidden="true"></i>
+              <span>明日から試せる「最初の一歩」</span>
+            </span>
+            <p class="first-step-text">${escapeHtml(msg.firstStep)}</p>
+          </div>
+          <p class="source-note">
+            ※補助金・制度の細かな要件や採択可否を断定するものではありません。各窓口への相談前整理としてご活用ください。
+          </p>
+        </div>
+
+        <!-- Follow-up Questions -->
+        <div class="followup-block">
+          <span class="followup-label">このまま続けて深掘り質問する（クリックまたは下の入力欄で追質問できます）</span>
+          <div class="chip-row">
+            ${followupChipsHtml}
+          </div>
+        </div>
+
+        <!-- 4. Consultation & Handoff Request -->
+        <div class="resp-section">
+          <h3 class="resp-heading">
+            <span class="resp-num">4</span>
+            <span>相談・つなぎリクエスト送信 ＆ 公開範囲の選択</span>
+          </h3>
+          <div class="handoff-box">
+            <div class="handoff-grid">
+              <div class="field-group">
+                <span class="field-label">つなぎ・連携を希望する支援機関／ネットワーク（複数選択可）</span>
+                <div class="checkbox-grid">
+                  ${checkboxesHtml}
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="vis_${escapeHtml(msg.id)}">ナレッジ蓄積・公式LINEダイジェストの公開範囲</label>
+                <select id="vis_${escapeHtml(msg.id)}" class="control-select">
+                  <option value="line_ok" ${savedVis === `line_ok` ? `selected` : ``}>全体ナレッジ ＋ 公式LINEダイジェスト掲載可（企業名等を匿名化・抽象化）</option>
+                  <option value="knowledge_only" ${savedVis === `knowledge_only` ? `selected` : ``}>プラットフォーム内ナレッジのみ蓄積可（公式LINE配信なし）</option>
+                  <option value="limited" ${savedVis === `limited` ? `selected` : ``}>限定共有のみ（希望した支援機関・事務局のみ／全体非公開）</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="memo_${escapeHtml(msg.id)}">現場の補足・連絡希望メモ（任意）</label>
+                <input
+                  type="text"
+                  id="memo_${escapeHtml(msg.id)}"
+                  class="control-input"
+                  value="${escapeHtml(savedMemo)}"
+                  placeholder="例：まずは単会役員経由でよろず支援拠点の担当者とつないでほしい"
+                >
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn-primary" onclick="submitHandoffRequest('${escapeHtml(msg.id)}')">
+                <i data-lucide="share-2" width="16" height="16" aria-hidden="true"></i>
+                <span>${msg.requestSubmitted ? `内容を更新して再送信する` : `匿名化を確認してつなぎリクエストを送信`}</span>
+              </button>
+            </div>
+            <div id="handoff_err_${escapeHtml(msg.id)}" class="inline-feedback error" style="display:none;" role="alert"></div>
+            <div id="handoff_res_${escapeHtml(msg.id)}">
+              ${handoffResultHtml}
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  `;
+}
+
+function renderFollowupMessage(msg) {
+  const chipsHtml = (msg.followups || []).map((q, idx) => `
+    <button type="button" class="chip-btn" onclick="sendFollowup('${escapeHtml(msg.id)}', ${idx})">
+      <i data-lucide="corner-down-right" width="14" height="14" aria-hidden="true"></i>
+      <span>${escapeHtml(q)}</span>
+    </button>
+  `).join(``);
+
+  return `
+    <div class="msg-row assistant" id="${escapeHtml(msg.id)}">
+      <div class="msg-sender">
+        <span class="sender-tag">伴走支援プラットフォーム応答（追質問）</span>
+        <span>${escapeHtml(msg.time)}</span>
+      </div>
+      <div class="assistant-tile">
+        <div style="line-height:1.65;">${msg.htmlBody}</div>
+        ${chipsHtml ? `
+          <div class="followup-block">
+            <span class="followup-label">さらに確認する</span>
+            <div class="chip-row">${chipsHtml}</div>
+          </div>
+        ` : ``}
+      </div>
+    </div>
+  `;
+}
+
+function renderThread() {
+  const threadEl = document.getElementById(`chat-thread`);
+  if (!threadEl) return;
+
+  let html = renderWelcomeMessage();
+  for (const msg of appState.messages) {
+    if (msg.role === `user`) {
+      html += renderUserMessage(msg);
+    } else if (msg.kind === `analysis`) {
+      html += renderAnalysisMessage(msg);
+    } else {
+      html += renderFollowupMessage(msg);
+    }
+  }
+
+  threadEl.innerHTML = html;
+  updateCounters();
+  renderLineDigestPreview();
+  if (window.lucide && typeof window.lucide.createIcons === `function`) {
+    window.lucide.createIcons();
+  }
+}
+
+function updateCounters() {
+  const userTurns = appState.messages.filter(m => m.role === `user`).length;
+  const reqCount = appState.requests.length;
+  const counterEl = document.getElementById(`session-counter-text`);
+  if (counterEl) {
+    counterEl.textContent = `相談対話: ${userTurns}件 ｜ つなぎリクエスト: ${reqCount}件`;
+  }
+}
+
+function renderLineDigestPreview() {
+  const box = document.getElementById(`line-digest-preview`);
+  const badge = document.getElementById(`line-dynamic-badge`);
+  if (!box) return;
+
+  const lineEligible = appState.requests.filter(r => r.includeLine);
+  if (badge) {
+    badge.textContent = lineEligible.length > 0
+      ? `本日のリクエスト反映: ${lineEligible.length}件追加済`
+      : `標準サンプル配信表示中`;
+  }
+
+  const combined = [
+    ...lineEligible.map(r => ({
+      regionTheme: `${r.region}・${r.theme}（本日の相談）`,
+      sos: r.anonymizedSummary,
+      insight: `整理視点：${r.caseTitle}。連携希望先（${r.targets.join(`・`)}）へ接続予定。`,
+      step: r.firstStep
+    })),
+    ...DEFAULT_LINE_ITEMS
+  ].slice(0, 3);
+
+  const itemsHtml = combined.map((item, idx) => `
+    <div class="line-item">
+      <strong>【相談 ${idx + 1}｜${escapeHtml(item.regionTheme)}】</strong><br>
+      <span>概要（匿名化済）：${escapeHtml(item.sos)}</span><br>
+      <span>見えた論点と支援の視点：${escapeHtml(item.insight)}</span><br>
+      <span>今日からの一歩ヒント：${escapeHtml(item.step)}</span>
+    </div>
+  `).join(``);
+
+  box.innerHTML = `
+    <h4>【風会議発・伴走支援ダイジェスト】本日の相談ハイライト</h4>
+    ${itemsHtml}
+    <div class="line-item" style="background:var(--primary-container); color:var(--on-primary-container);">
+      <strong>▶ ご相談・詳細確認はこちら</strong><br>
+      自社の課題にも重なる点があれば、Webフロントから「初期SOS」を入力するか、各単会のYEG石川県連窓口へお気軽にお声がけください。
+    </div>
+  `;
+}
+
+// =========================================================
+// Actions & Event Handlers (Hoisted function declarations)
+// =========================================================
+async function persistState() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+      await window.notebookAppApi.setAppState(appState);
+    }
+  } catch (err) {
+    // Graceful no-op in standalone preview
+  }
+}
+
+function showComposerError(message) {
+  const errEl = document.getElementById(`composer-error`);
+  if (!errEl) return;
+  if (!message) {
+    errEl.style.display = `none`;
+    errEl.textContent = ``;
+    return;
+  }
+  errEl.textContent = message;
+  errEl.style.display = `block`;
+}
+
+function appendTypingIndicator() {
+  const threadEl = document.getElementById(`chat-thread`);
+  if (!threadEl) return;
+  const loader = document.createElement(`div`);
+  loader.id = `temp-typing-row`;
+  loader.className = `msg-row assistant`;
+  loader.innerHTML = `
+    <div class="msg-sender"><span class="sender-tag">伴走支援プラットフォーム</span></div>
+    <div class="assistant-tile">
+      <div class="typing-indicator">
+        <i data-lucide="loader-2" width="16" height="16" aria-hidden="true"></i>
+        <span>初期SOSを受付中 → 272件の現場ナレッジを照合し、論点と支援先を整理しています…</span>
+      </div>
+    </div>
+  `;
+  threadEl.appendChild(loader);
+  if (window.lucide && typeof window.lucide.createIcons === `function`) {
+    window.lucide.createIcons();
+  }
+  loader.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+}
+
+function processSubmission(rawText, overrideRegion, overrideTheme, isFollowupMode) {
+  if (isResponding) return;
+  const text = (rawText || ``).trim();
+  if (text.length < 4) {
+    showComposerError(`4文字以上で困りごとやご質問を入力してください。`);
+    return;
+  }
+  showComposerError(``);
+
+  const regionSelect = document.getElementById(`select-region`);
+  const themeSelect = document.getElementById(`select-theme`);
+  const selReg = overrideRegion || (regionSelect ? regionSelect.value : `auto`);
+  const selThm = overrideTheme || (themeSelect ? themeSelect.value : `auto`);
+
+  const detected = detectRegionAndTheme(text, selReg, selThm);
+
+  const userMsg = {
+    id: generateId(`usr`),
+    role: `user`,
+    time: formatTimeNow(),
+    region: isFollowupMode ? `` : detected.region,
+    theme: isFollowupMode ? `` : detected.theme,
+    text
+  };
+
+  appState.messages.push(userMsg);
+  renderThread();
+
+  const inputEl = document.getElementById(`sos-input`);
+  if (inputEl) inputEl.value = ``;
+
+  isResponding = true;
+  const sendBtn = document.getElementById(`send-btn`);
+  if (sendBtn) sendBtn.disabled = true;
+
+  appendTypingIndicator();
+
+  const hasPriorAnalysis = appState.messages.some(m => m.role === `assistant` && m.kind === `analysis`);
+  const shouldTreatAsFollowup = isFollowupMode || (
+    hasPriorAnalysis &&
+    text.length < 48 &&
+    (text.includes(`よろず`) || text.includes(`yeg`) || text.includes(`YEG`) || text.includes(`ilac`) || text.includes(`ILAC`) || text.includes(`isico`) || text.includes(`ISICO`) || text.includes(`準備`) || text.includes(`コツ`) || text.includes(`方法`) || text.includes(`どう`))
+  );
+
+  setTimeout(async function completeResponse() {
+    let replyMsg;
+    if (shouldTreatAsFollowup) {
+      replyMsg = buildFollowupReply(text, appState.lastProfileKey);
+    } else {
+      replyMsg = buildCaseResponse(text, detected.region, detected.theme);
+      appState.lastProfileKey = replyMsg.profileKey;
+    }
+
+    appState.messages.push(replyMsg);
+    isResponding = false;
+    if (sendBtn) sendBtn.disabled = false;
+
+    renderThread();
+    await persistState();
+
+    const newMsgEl = document.getElementById(replyMsg.id);
+    if (newMsgEl) {
+      newMsgEl.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+  }, 420);
+}
+
+function submitUserMessage() {
+  const inputEl = document.getElementById(`sos-input`);
+  if (!inputEl) return;
+  processSubmission(inputEl.value, null, null, false);
+}
+
+function sendSample(index) {
+  const sample = SAMPLE_CASES[index];
+  if (!sample) return;
+  const regionSelect = document.getElementById(`select-region`);
+  const themeSelect = document.getElementById(`select-theme`);
+  if (regionSelect) regionSelect.value = sample.region;
+  if (themeSelect) themeSelect.value = sample.theme;
+  processSubmission(sample.sos, sample.region, sample.theme, false);
+}
+
+function sendFollowup(msgId, qIdx) {
+  const target = appState.messages.find(m => m.id === msgId);
+  if (!target || !target.followups || !target.followups[qIdx]) return;
+  const qText = target.followups[qIdx];
+  if (qText.includes(`つなぎリクエスト`)) {
+    const handoffEl = document.getElementById(`handoff_res_${msgId}`);
+    if (handoffEl) {
+      handoffEl.scrollIntoView({ behavior: `smooth`, block: `center` });
+    }
+    return;
+  }
+  processSubmission(qText, null, null, true);
+}
+
+async function submitHandoffRequest(msgId) {
+  const targetMsg = appState.messages.find(m => m.id === msgId);
+  if (!targetMsg) return;
+
+  const checkboxes = document.querySelectorAll(`input[name="agency_${msgId}"]:checked`);
+  const selectedTargets = Array.from(checkboxes).map(cb => cb.value);
+
+  const errEl = document.getElementById(`handoff_err_${msgId}`);
+  if (selectedTargets.length === 0) {
+    if (errEl) {
+      errEl.textContent = `つなぎを希望する支援機関またはYEG石川県連ネットワークを1つ以上選択してください。`;
+      errEl.style.display = `block`;
+    }
+    return;
+  }
+  if (errEl) {
+    errEl.style.display = `none`;
+    errEl.textContent = ``;
+  }
+
+  const visEl = document.getElementById(`vis_${msgId}`);
+  const memoEl = document.getElementById(`memo_${msgId}`);
+  const visVal = visEl ? visEl.value : `line_ok`;
+  const visLabel = visEl && visEl.options[visEl.selectedIndex] ? visEl.options[visEl.selectedIndex].text : ``;
+  const memoText = memoEl ? memoEl.value.trim() : ``;
+
+  const includeLine = visVal === `line_ok`;
+  const anonymizedSummary = anonymizeText(targetMsg.userSos + (memoText ? `（補足：${memoText}）` : ``));
+
+  const payload = {
+    requestId: generateId(`req`),
+    msgId,
+    submittedAt: formatTimeNow(),
+    region: targetMsg.region,
+    theme: targetMsg.theme,
+    caseTitle: targetMsg.caseTitle,
+    firstStep: targetMsg.firstStep,
+    targets: selectedTargets,
+    visibility: visVal,
+    visibilityLabel: visLabel,
+    memoText,
+    includeLine,
+    anonymizedSummary
+  };
+
+  targetMsg.requestSubmitted = true;
+  targetMsg.submittedPayload = payload;
+
+  const existingIdx = appState.requests.findIndex(r => r.msgId === msgId);
+  if (existingIdx >= 0) {
+    appState.requests[existingIdx] = payload;
+  } else {
+    appState.requests.push(payload);
+  }
+
+  renderThread();
+  await persistState();
+
+  const resEl = document.getElementById(`handoff_res_${msgId}`);
+  if (resEl) {
+    resEl.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+  }
+}
+
+async function handleResetClick(btn) {
+  if (!btn) return;
+  if (appState.messages.length === 0) return;
+
+  if (btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    const span = btn.querySelector(`span`);
+    if (span) span.textContent = `もう一度押して確定`;
+    setTimeout(function resetArm() {
+      btn.dataset.armed = `false`;
+      const s = btn.querySelector(`span`);
+      if (s) s.textContent = `対話をリセット`;
+    }, 3500);
+    return;
+  }
+
+  btn.dataset.armed = `false`;
+  const span = btn.querySelector(`span`);
+  if (span) span.textContent = `対話をリセット`;
+
+  appState = {
+    messages: [],
+    requests: [],
+    lastProfileKey: `suzu`
+  };
+  const regionSelect = document.getElementById(`select-region`);
+  const themeSelect = document.getElementById(`select-theme`);
+  if (regionSelect) regionSelect.value = `auto`;
+  if (themeSelect) themeSelect.value = `auto`;
+
+  renderThread();
+  await persistState();
+}
+
+// =========================================================
+// Initialization
+// =========================================================
+async function initApp() {
+  const inputEl = document.getElementById(`sos-input`);
+  if (inputEl) {
+    inputEl.addEventListener(`keydown`, function onInputKeydown(e) {
+      if (e.key === `Enter` && !e.shiftKey && !e.isComposing) {
+        e.preventDefault();
+        submitUserMessage();
+      }
+    });
+  }
+
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && Array.isArray(saved.messages)) {
+        appState = {
+          messages: saved.messages,
+          requests: Array.isArray(saved.requests) ? saved.requests : [],
+          lastProfileKey: saved.lastProfileKey || `suzu`
+        };
+      }
+    }
+  } catch (err) {
+    // Use clean default state
+  }
+
+  renderThread();
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+document.addEventListener(`DOMContentLoaded`, initApp);
+</script>
+</body>
+</html>
